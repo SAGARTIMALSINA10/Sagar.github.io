@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Me – Interactive Forms | Sagar Timalsina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:          #f5f3ee;
+      --surface:     #ffffff;
+      --surface-2:   #f0ede6;
+      --border:      #ddd8cc;
+      --accent:      #c0392b;
+      --accent-dark: #962d22;
+      --accent-soft: rgba(192,57,43,.12);
+      --text:        #1a1814;
+      --muted:       #7a7060;
+      --radius:      12px;
+      --radius-sm:   8px;
+      --font-display:'Playfair Display', Georgia, serif;
+      --font-body:   'Source Sans 3', system-ui, sans-serif;
+      --shadow:      0 5px 20px rgba(0,0,0,0.05);
+      --transition:  0.2s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .hero {
+      background: var(--text);
+      color: #f5f3ee;
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      display: block;
+      height: 4px;
+      background: var(--accent);
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+    }
+    .hero-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: -0.01em;
+    }
+    .hero .tagline {
+      color: #b0a898;
+      font-size: 0.9rem;
+      margin-top: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .hero .university {
+      color: #d1c7b8;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+      font-weight: 400;
+    }
+
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3rem 1.8rem;
+    }
+    .section + .section { border-top: 1px solid var(--border); }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      margin-bottom: 1.6rem;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .about-text {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+    .class-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1rem;
+      transition: all var(--transition);
+    }
+    .class-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow); }
+    .class-code {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .class-card h3 { font-size: 1rem; margin: 0.5rem 0 0.35rem; }
+    .class-card p  { font-size: 0.85rem; color: var(--muted); }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.8rem;
+    }
+    .grid-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .grid-item:hover { border-color: var(--accent-soft); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .grid-item h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: var(--accent-dark);
+      border-left: 3px solid var(--accent);
+      padding-left: 0.75rem;
+      letter-spacing: -0.2px;
+    }
+    .grid-item--wide {
+      grid-column: 1 / -1;
+    }
+
+    form { display: flex; flex-direction: column; gap: 0.85rem; }
+    label {
+      font-size: 0.7rem; font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="email"] {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 0.6rem 0.9rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: white;
+    }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.8rem 0.6rem;
+    }
+    legend {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); padding: 0 0.3rem;
+    }
+    .radio-label {
+      display: flex; align-items: center; gap: 0.55rem;
+      font-size: 0.85rem; color: var(--text);
+      text-transform: none; letter-spacing: 0;
+      font-weight: 400; cursor: pointer; margin-top: 0.25rem;
+    }
+    .btn-primary, .btn-secondary {
+      font-family: var(--font-body);
+      font-size: 0.8rem; font-weight: 600;
+      border-radius: 40px;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: none;
+      letter-spacing: 0.03em;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(192,57,43,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.02);
+      box-shadow: 0 6px 12px rgba(192,57,43,0.25);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    .mailing-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1rem;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .mailing-buttons { display: flex; gap: 1rem; margin-top: 0.5rem; }
+
+    .output-div { margin-top: 1rem; font-size: 0.85rem; }
+    .result-card {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.9rem;
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+      color: #2c2822;
+      word-break: break-word;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      animation: fadeSlide 0.2s ease;
+    }
+    .mailing-output-div {
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+    .mailing-entry {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 1rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.85rem;
+      transition: background 0.1s;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center; padding: 2rem 1rem;
+      color: var(--muted); font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .tools-grid { grid-template-columns: 1fr; }
+      .grid-item--wide { grid-column: 1; }
+      .section { padding: 2rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-avatar">ST</div>
+    <h1>Sagar Timalsina</h1>
+    <p class="tagline">Web Development · Spring 2026 · Interactive Forms</p>
+    <div class="university">East Central University — Ada, Oklahoma</div>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title">About Me</h2>
+    <p class="about-text">Hi! I'm Sagar Timalsina, a computer science student at East Central University in Ada, Oklahoma.
+      I'm passionate about web development, problem-solving, and building intuitive digital experiences.
+      Outside of class I enjoy photography, hiking, and merging creativity with code to craft meaningful projects.</p>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">My Courses</h2>
+    <div class="classes-grid">
+      <div class="class-card"><span class="class-code">CS 101</span><h3>Intro to Programming</h3><p>Fundamentals of programming logic, algorithms, and Python.</p></div>
+      <div class="class-card"><span class="class-code">CS 210</span><h3>Web Development</h3><p>HTML, CSS, and JavaScript for building modern web pages.</p></div>
+      <div class="class-card"><span class="class-code">CS 250</span><h3>Data Structures</h3><p>Arrays, linked lists, trees, and algorithmic complexity.</p></div>
+      <div class="class-card"><span class="class-code">MATH 140</span><h3>Calculus I</h3><p>Limits, derivatives, and introductory integral calculus.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Interactive Tools &amp; Forms</h2>
+    <div class="tools-grid">
+
+      <!-- QUADRANT 1: Arithmetic Calculator -->
+      <div class="grid-item">
+        <h3>🧮 Arithmetic Calculator</h3>
+        <form id="calcForm">
+          <label for="num1">First Number</label>
+          <input type="number" id="num1" placeholder="e.g. 24" required step="any" />
+          <label for="num2">Second Number</label>
+          <input type="number" id="num2" placeholder="e.g. 6" required step="any" />
+          <fieldset>
+            <legend>Operator</legend>
+            <label class="radio-label"><input type="radio" name="op" value="add" checked /> Addition (+)</label>
+            <label class="radio-label"><input type="radio" name="op" value="sub" /> Subtraction (−)</label>
+            <label class="radio-label"><input type="radio" name="op" value="mul" /> Multiplication (×)</label>
+            <label class="radio-label"><input type="radio" name="op" value="div" /> Division (÷)</label>
+          </fieldset>
+          <button type="submit" class="btn-primary">Calculate</button>
+        </form>
+        <div id="calcOutput" class="output-div"></div>
+      </div>
+
+      <!-- QUADRANT 2: Factorial Calculator -->
+      <div class="grid-item">
+        <h3>❗ Factorial (n!)</h3>
+        <form id="factForm">
+          <label for="factNum">Enter non‑negative integer (0–20)</label>
+          <input type="number" id="factNum" placeholder="e.g. 6" min="0" max="20" step="1" required />
+          <button type="submit" class="btn-primary">Compute Factorial</button>
+        </form>
+        <div id="factOutput" class="output-div"></div>
+      </div>
+
+      <!-- QUADRANT 3: Fibonacci Sequence -->
+      <div class="grid-item">
+        <h3>🌀 Fibonacci Sequence</h3>
+        <form id="fibForm">
+          <label for="fibN">Which Fibonacci number? F(N)</label>
+          <input type="number" id="fibN" placeholder="e.g. 12" min="1" step="1" required />
+          <button type="submit" class="btn-primary">Find F(N)</button>
+        </form>
+        <div id="fibOutput" class="output-div"></div>
+      </div>
+
+      <!-- QUADRANT 4: Min, Max & Range -->
+      <div class="grid-item">
+        <h3>📊 Min, Max &amp; Range</h3>
+        <form id="minMaxForm">
+          <label for="mmA">Number 1</label>
+          <input type="number" id="mmA" placeholder="e.g. 42" required step="any" />
+          <label for="mmB">Number 2</label>
+          <input type="number" id="mmB" placeholder="e.g. 17" required step="any" />
+          <label for="mmC">Number 3</label>
+          <input type="number" id="mmC" placeholder="e.g. 89" required step="any" />
+          <button type="submit" class="btn-primary">Analyze</button>
+        </form>
+        <div id="mmOutput" class="output-div"></div>
+      </div>
+
+      <!-- QUADRANT 5: Mailing List Sign-up (full width) -->
+      <div class="grid-item grid-item--wide">
+        <h3>📬 Mailing List Sign-Up</h3>
+        <form id="mailingForm">
+          <div class="mailing-fields">
+            <div class="field-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" placeholder="Sagar" required />
+            </div>
+            <div class="field-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" placeholder="Timalsina" required />
+            </div>
+            <div class="field-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="sagar@ecu.edu" required />
+            </div>
+            <div class="field-group">
+              <label for="zipCode">ZIP Code</label>
+              <input type="text" id="zipCode" placeholder="74820" maxlength="5" pattern="\d{5}" required />
+            </div>
+          </div>
+          <div class="mailing-buttons">
+            <button type="submit" class="btn-primary">Subscribe</button>
+            <button type="reset" class="btn-secondary">Reset Form</button>
+          </div>
+        </form>
+        <div id="mailingOutput" class="output-div mailing-output-div"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Sagar Timalsina — East Central University, Ada OK · Web Development CS210 · Interactive Forms Assignment
+  </footer>
+
+  <script>
+    "use strict";
+
+    function appendResult(divId, messageHtml) {
+      const container = document.getElementById(divId);
+      const card = document.createElement('div');
+      card.className = 'result-card';
+      card.innerHTML = messageHtml;
+      container.appendChild(card);
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // 1. Arithmetic Calculator
+    const calcForm = document.getElementById('calcForm');
+    calcForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const num1 = parseFloat(document.getElementById('num1').value);
+      const num2 = parseFloat(document.getElementById('num2').value);
+      const op = document.querySelector('input[name="op"]:checked').value;
+      let result, symbol;
+
+      if (isNaN(num1) || isNaN(num2)) {
+        alert('Please enter valid numbers.');
+        return;
+      }
+
+      switch (op) {
+        case 'add': result = num1 + num2; symbol = '+'; break;
+        case 'sub': result = num1 - num2; symbol = '-'; break;
+        case 'mul': result = num1 * num2; symbol = '×'; break;
+        case 'div':
+          if (num2 === 0) { alert('❌ Division by zero is not allowed.'); return; }
+          result = num1 / num2; symbol = '÷';
+          break;
+        default: return;
+      }
+      const formatted = parseFloat(result.toFixed(8)).toString();
+      alert(`${num1} ${symbol} ${num2} = ${formatted}`);
+      appendResult('calcOutput', `<strong>${num1} ${symbol} ${num2} = ${formatted}</strong>`);
+      calcForm.reset();
+    });
+
+    // 2. Factorial
+    const factForm = document.getElementById('factForm');
+    factForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let n = parseInt(document.getElementById('factNum').value, 10);
+      if (isNaN(n) || n < 0) {
+        alert('Please enter a non-negative integer.');
+        return;
+      }
+      if (n > 20) {
+        alert('Number too large (max 20) to avoid huge results.');
+        return;
+      }
+      let fact = 1;
+      for (let i = 2; i <= n; i++) fact *= i;
+      alert(`${n}! = ${fact}`);
+      appendResult('factOutput', `<strong>${n}! = ${fact.toLocaleString()}</strong>`);
+      factForm.reset();
+    });
+
+    // 3. Fibonacci
+    function getFibonacciN(n) {
+      if (n === 1) return 1;
+      if (n === 2) return 1;
+      let prev = 1, curr = 1;
+      for (let i = 3; i <= n; i++) {
+        let next = prev + curr;
+        prev = curr;
+        curr = next;
+      }
+      return curr;
+    }
+
+    const fibForm = document.getElementById('fibForm');
+    fibForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let n = parseInt(document.getElementById('fibN').value, 10);
+      if (isNaN(n) || n < 1) {
+        alert('Please enter a valid positive integer (N ≥ 1).');
+        return;
+      }
+      if (n > 78) {
+        alert('For performance, please choose N ≤ 78.');
+        return;
+      }
+      const fibValue = getFibonacciN(n);
+      alert(`The ${n}th Fibonacci number is: ${fibValue}`);
+      appendResult('fibOutput', `<strong>F(${n}) = ${fibValue.toLocaleString()}</strong>`);
+      fibForm.reset();
+    });
+
+    // 4. Min, Max & Range
+    const minMaxForm = document.getElementById('minMaxForm');
+    minMaxForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const a = parseFloat(document.getElementById('mmA').value);
+      const b = parseFloat(document.getElementById('mmB').value);
+      const c = parseFloat(document.getElementById('mmC').value);
+      if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        alert('Please fill all three numbers.');
+        return;
+      }
+      const maxVal = Math.max(a, b, c);
+      const minVal = Math.min(a, b, c);
+      const range = maxVal - minVal;
+      alert(`Numbers: ${a}, ${b}, ${c}\nMaximum: ${maxVal}\nMinimum: ${minVal}\nRange: ${range}`);
+      appendResult('mmOutput',
+        `Numbers: <strong>${a}, ${b}, ${c}</strong> &nbsp;| Max: <strong>${maxVal}</strong> &nbsp;| Min: <strong>${minVal}</strong> &nbsp;| Range: <strong>${range}</strong>`
+      );
+      minMaxForm.reset();
+    });
+
+    // 5. Mailing List Sign-up
+    const mailingForm = document.getElementById('mailingForm');
+    const mailingOutputDiv = document.getElementById('mailingOutput');
+
+    mailingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      let zip = document.getElementById('zipCode').value.trim();
+
+      if (!firstName || !lastName || !email || !zip) {
+        alert('All fields are required. Please fill in the form.');
+        return;
+      }
+      const zipRegex = /^\d{5}$/;
+      if (!zipRegex.test(zip)) {
+        alert('ZIP Code must be exactly 5 digits (e.g., 74820).');
+        document.getElementById('zipCode').focus();
+        return;
+      }
+      if (!email.includes('@') || email.length < 5) {
+        alert('Please provide a valid email address (e.g., name@domain.com).');
+        return;
+      }
+
+      const entryDiv = document.createElement('div');
+      entryDiv.className = 'mailing-entry';
+      entryDiv.innerHTML = `
+        <strong>${escapeHtml(firstName)} ${escapeHtml(lastName)}</strong><br/>
+        📧 ${escapeHtml(email)} &nbsp;&nbsp; 📍 Zip: ${escapeHtml(zip)}
+      `;
+      mailingOutputDiv.appendChild(entryDiv);
+      entryDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      mailingForm.reset();
+    });
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      });
+    }
+  </script>
+</body>
+</html>
